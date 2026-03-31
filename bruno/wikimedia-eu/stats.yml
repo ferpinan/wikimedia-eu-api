@@ -1,0 +1,11 @@
+info:
+  name: stats
+  type: websocket
+  seq: 1
+
+websocket:
+  url: "ws://localhost:8080/stats-ws "
+  message:
+    type: json
+    data: "{}"
+  auth: inherit

@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: wikimedia-eu-api
+  data:
+    redis:
+      host: #redis server
+      port: #redis port
+      password: #insert password
