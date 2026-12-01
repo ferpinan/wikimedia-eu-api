@@ -129,11 +129,13 @@ Connect a STOMP client to `/stats-ws` and subscribe to:
 | Destination | Update interval | Payload |
 |:------------|:----------------|:--------|
 | `/topic/daily-stats` | 5 seconds | Daily `StatsDto` for the current date |
-| `/topic/monthly-stats` | 60 seconds | Monthly `StatsDto` |
+| `/topic/monthly-stats` | 60 seconds | Monthly `StatsDto` for the current month |
+| `/topic/yearly-stats` | 60 seconds | Yearly `StatsDto` for the current year |
+| `/topic/alltime-stats` | 60 seconds | All-time `StatsDto` |
 
-Intervals are fixed delays after each scheduled invocation. The current monthly publisher passes the full current
-date (`YYYY-MM-DD`) to the monthly Redis lookup, whereas the REST endpoint uses `YYYY-MM`. Consequently, the monthly
-WebSocket payload reads keys ending in the full date rather than the standard monthly keys.
+Each subscription, including one made after reconnecting, immediately receives the current statistics read from
+Redis. The initial message goes only to that subscription; subsequent updates are broadcast at the intervals above,
+which are fixed delays after each scheduled invocation. Dates use the application server's local date.
 
 ## Redis Key Patterns
 
@@ -143,10 +145,16 @@ The API reads these keys, which must be populated by an external producer:
 |:----|:-----------|:--------|
 | `edit-stats:daily:{date}` | String | Daily edit count |
 | `edit-stats:monthly:{month}` | String | Monthly edit count |
+| `edit-stats:yearly:{year}` | String | Yearly edit count |
+| `edit-stats:alltime` | String | All-time edit count |
 | `user-ranking:daily:{date}` | Sorted set | Daily user ranking |
 | `user-ranking:monthly:{month}` | Sorted set | Monthly user ranking |
+| `user-ranking:yearly:{year}` | Sorted set | Yearly user ranking |
+| `user-ranking:alltime` | Sorted set | All-time user ranking |
 | `article-ranking:daily:{date}` | Sorted set | Daily article ranking |
 | `article-ranking:monthly:{month}` | Sorted set | Monthly article ranking |
+| `article-ranking:yearly:{year}` | Sorted set | Yearly article ranking |
+| `article-ranking:alltime` | Sorted set | All-time article ranking |
 | `articles:daily:{date}` | Sorted set | Recent articles, ordered by score (timestamp) |
 
 Rankings are returned in descending score order and limited to 10 entries.
