@@ -5,9 +5,12 @@ import lombok.Data;
 
 import java.util.List;
 
+/**
+ * Aggregated Wikimedia edit statistics and rankings for a reporting period.
+ */
 @Data
 @AllArgsConstructor
-public class DailyStatsDto {
+public class StatsDto {
     private Long editCount;
     private List<RankingEntryDto> userRanking;
     private List<RankingEntryDto> articleRanking;
